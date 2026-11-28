@@ -1,0 +1,17 @@
+# Session & Database (Privasi - hanya folder root)
+/session/
+/database/
+
+# Compiled binaries
+*.exe
+nekonyan
+nekonyan-linux-*
+nekonyan-darwin-*
+nekonyan-windows-*
+
+# Temporary files
+temp/
+tmp/
+*.log
+*.tmp
+.DS_Store

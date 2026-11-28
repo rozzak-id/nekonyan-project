@@ -1,0 +1,72 @@
+{
+  "bot": {
+    "name": "Nekonyan Project",
+    "version": "1.0.0 (HyperMeow Go)",
+    "developer": "Rozzak",
+    "prefix": ".",
+    "mode": "public",
+    "website": "https://nekonyan.project",
+    "group_link": "https://chat.whatsapp.com/xxxx"
+  },
+  "owner": {
+    "name": "rozzak.id",
+    "numbers": [
+      "6289680237010",
+      "62895385963163"
+    ]
+  },
+  "session": {
+    "db_path": "session/nekonyan.db",
+    "use_pairing_code": false,
+    "pairing_number": "628xxxxxxxxxx"
+  },
+  "sticker": {
+    "packname": "Nekonyan Project",
+    "author": "Nekonyan Bot"
+  },
+  "energi": {
+    "enabled": true,
+    "default": 100,
+    "premium": 999999,
+    "owner": -1
+  },
+  "features": {
+    "anti_call": false,
+    "block_if_call": false,
+    "auto_typing": true,
+    "auto_read": true,
+    "log_message": true,
+    "daily_limit_reset": true
+  },
+  "registration": {
+    "enabled": false,
+    "reward_koin": 30000,
+    "reward_energi": 300,
+    "reward_exp": 30000
+  },
+  "api_keys": {
+    "gemini": "",
+    "openai": ""
+  },
+  "donasi": {
+    "dana": "",
+    "gopay": "",
+    "ovo": "",
+    "saweria": ""
+  },
+  "messages": {
+    "wait": "⏳ *Proses...* Mohon tunggu sebentar ya.",
+    "success": "✅ *Berhasil!* Permintaan kamu sudah selesai.",
+    "error": "❌ *Error!* Ada kendala pada sistem, coba lagi nanti.",
+    "owner_only": "👑 *Akses Ditolak!* Fitur ini khusus untuk Owner bot.",
+    "premium_only": "💎 *Premium Only!* Fitur ini khusus member Premium.",
+    "group_only": "👥 *Group Only!* Fitur ini hanya bisa digunakan di dalam grup.",
+    "private_only": "💬 *Private Only!* Fitur ini hanya bisa digunakan di chat pribadi.",
+    "admin_only": "🛡️ *Admin Only!* Kamu harus jadi Admin grup untuk pakai fitur ini.",
+    "bot_admin_only": "🤖 *Bot Bukan Admin!* Jadikan bot sebagai Admin grup dulu ya.",
+    "cooldown": "⏳ *Tunggu Dulu!* Cooldown masih %d detik lagi.",
+    "energi_exceeded": "⚡ *Energi Habis!* Tunggu reset harian atau upgrade ke Premium.",
+    "banned": "🚫 *Kamu Dibanned!* Kamu tidak bisa menggunakan bot ini.",
+    "reject_call": "🚫 Maaf, bot tidak menerima panggilan telepon."
+  }
+}
