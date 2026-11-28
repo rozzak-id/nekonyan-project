@@ -254,10 +254,9 @@ Seluruh command menggunakan prefix yang diatur di `config.json`, bawaan `.`.
 - **RPG**: `.rpg`, `.tas`, `.adventure`, `.hunt`, `.mining`, `.fishing`, `.work`, `.heal`, `.shop`, `.buy`, `.sell`, `.deposit`, `.withdraw`, `.rob`
 - **Clan**: `.clancreate`, `.claninfo`, `.clanjoin`, `.clanleave`, `.clanwar`, `.clanleaderboard`
 
-### 11. Saluran WhatsApp, JPM, PushKontak, dan Vercel
+### 11. Saluran WhatsApp, JPM, dan PushKontak
 - **Saluran WhatsApp**: `.chinfo` / `.idch`, `.chfollow`, `.chunfollow`, `.chmute`, `.chunmute`, `.chcreate`, `.chpost`
 - **JPM dan PushKontak**: `.jpm`, `.jpmht`, `.jpmstatus`, `.blacklistjpm`, `.pushkontak`, `.savekontak`, `.setjeda`, `.stoppush`
-- **Vercel Manager**: `.setvercel`, `.vlist`, `.vinfo`, `.vdeployments`, `.vdomain`, `.vdelete`
 
 ---
 

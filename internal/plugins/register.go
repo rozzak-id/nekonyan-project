@@ -26,6 +26,5 @@ func RegisterAll(r *bot.Router) {
 	registerMenfess(r)
 	registerRoleplay(r)
 	registerChannelAndJPM(r)
-	registerVercel(r)
 	registerExtraElysia(r)
 }

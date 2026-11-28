@@ -140,7 +140,7 @@ func registerMain(r *bot.Router) {
 						{Title: "SISTEM", Cmds: []string{"self", "public", "setprefix", "setbotname", "setbio", "read on", "read off", "autotyping", "anticall", "backup", "exec"}},
 						{Title: "MANAJEMEN", Cmds: []string{"addowner", "delowner", "listowner", "addprem", "delprem", "ban", "unban", "listban", "addkoin", "addenergi", "resetlimit", "bcgc", "join", "leave", "block", "unblock"}},
 						{Title: "JPM & PUSHKONTAK", Cmds: []string{"jpm", "jpmht", "jpmstatus", "blacklistjpm", "pushkontak", "savekontak", "setjeda", "stoppush"}},
-						{Title: "CHANNEL & VERCEL", Cmds: []string{"chinfo", "chfollow", "chunfollow", "chmute", "chunmute", "chcreate", "chpost", "setvercel", "vlist", "vinfo", "vdeployments", "vdomain", "vdelete"}},
+						{Title: "CHANNEL", Cmds: []string{"chinfo", "chfollow", "chunfollow", "chmute", "chunmute", "chcreate", "chpost"}},
 					},
 				},
 			}

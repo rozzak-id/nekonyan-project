@@ -46,7 +46,7 @@ jobs:
             - Engine HyperMeow dengan login QR Code dan Pairing Code serta penyimpanan sesi SQLite Pure-Go
             - Menu interaktif Native Flow dengan Location Thumbnail 170x96 dan footer Nekonyan Project
             - Filter anti-spam offline sync saat bot baru menyala atau tersambung ulang
-            - Fitur lengkap: Main, Info, User, Ekonomi, Owner, Manajemen Grup, Proteksi Grup, Meta AI Grup, Stiker dan Audio FFmpeg, Tools, AI, Downloader, Search, Stalker, 48 Cek, Fun, Menfess, Roleplay, Islamic, Primbon, Anime, Game Interaktif, RPG, Clan, Saluran WhatsApp, JPM, PushKontak, dan Vercel Manager
+            - Fitur lengkap: Main, Info, User, Ekonomi, Owner, Manajemen Grup, Proteksi Grup, Meta AI Grup, Stiker dan Audio FFmpeg, Tools, AI, Downloader, Search, Stalker, 48 Cek, Fun, Menfess, Roleplay, Islamic, Primbon, Anime, Game Interaktif, RPG, Clan, Saluran WhatsApp, JPM, dan PushKontak
 
             ### Daftar Binary Tersedia
             - `nekonyan-windows-amd64.exe` untuk Windows 64-bit
