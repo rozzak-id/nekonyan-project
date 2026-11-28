@@ -1,0 +1,69 @@
+name: Release Nekonyan Project
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          check-latest: true
+
+      - name: Build multi-platform binaries
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o dist/nekonyan-windows-amd64.exe .
+          GOOS=linux   GOARCH=amd64 go build -ldflags="-s -w" -o dist/nekonyan-linux-amd64 .
+          GOOS=linux   GOARCH=arm64 go build -ldflags="-s -w" -o dist/nekonyan-linux-arm64 .
+          GOOS=darwin  GOARCH=amd64 go build -ldflags="-s -w" -o dist/nekonyan-darwin-amd64 .
+          GOOS=darwin  GOARCH=arm64 go build -ldflags="-s -w" -o dist/nekonyan-darwin-arm64 .
+          cd dist && sha256sum nekonyan-* > checksums.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Nekonyan Project ${{ github.ref_name }}"
+          body: |
+            ## Nekonyan Project ${{ github.ref_name }}
+
+            Rilis resmi bot WhatsApp Multi-Device berbasis bahasa Go menggunakan HyperMeow dan SQLite Pure-Go tanpa CGO.
+
+            ### Fitur Utama
+            - Engine HyperMeow dengan login QR Code dan Pairing Code serta penyimpanan sesi SQLite Pure-Go
+            - Menu interaktif Native Flow dengan Location Thumbnail 170x96 dan footer Nekonyan Project
+            - Filter anti-spam offline sync saat bot baru menyala atau tersambung ulang
+            - Fitur lengkap: Main, Info, User, Ekonomi, Owner, Manajemen Grup, Proteksi Grup, Meta AI Grup, Stiker dan Audio FFmpeg, Tools, AI, Downloader, Search, Stalker, 48 Cek, Fun, Menfess, Roleplay, Islamic, Primbon, Anime, Game Interaktif, RPG, Clan, Saluran WhatsApp, JPM, PushKontak, dan Vercel Manager
+
+            ### Daftar Binary Tersedia
+            - `nekonyan-windows-amd64.exe` untuk Windows 64-bit
+            - `nekonyan-linux-amd64` untuk Linux VPS x86_64
+            - `nekonyan-linux-arm64` untuk Linux VPS ARM64
+            - `nekonyan-darwin-amd64` untuk macOS Intel
+            - `nekonyan-darwin-arm64` untuk macOS Apple Silicon
+            - `checksums.txt` untuk verifikasi SHA256
+
+            ### Cara Pakai Singkat
+            1. Unduh binary sesuai sistem operasi kamu beserta `config.json` dan folder `assets` dari repository.
+            2. Atur nomor owner dan metode login di `config.json`.
+            3. Jalankan binary dari terminal.
+          files: |
+            dist/nekonyan-windows-amd64.exe
+            dist/nekonyan-linux-amd64
+            dist/nekonyan-linux-arm64
+            dist/nekonyan-darwin-amd64
+            dist/nekonyan-darwin-arm64
+            dist/checksums.txt
