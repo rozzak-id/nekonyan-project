@@ -5,7 +5,6 @@ import (
 	"sync"
 
 	"nekonyan-project/internal/bot"
-	"nekonyan-project/internal/util"
 )
 
 var (
@@ -39,13 +38,7 @@ func registerRoleplay(r *bot.Router) {
 			Cooldown:    4,
 			Description: "Roleplay " + act.cmd + " ke member lain",
 			Handler: func(c *bot.Context) error {
-				var res struct {
-					URL string `json:"url"`
-				}
-				if err := util.HTTPGetJSON("https://api.waifu.pics/sfw/"+act.cat, &res, nil); err != nil || res.URL == "" {
-					return fmt.Errorf("gagal mengambil media roleplay")
-				}
-				img, _, err := util.HTTPGet(res.URL, nil)
+				raw, isGIF, err := fetchAnimeMedia(act.cat)
 				if err != nil {
 					return err
 				}
@@ -53,7 +46,7 @@ func registerRoleplay(r *bot.Router) {
 				if ts := c.TargetJIDs(); len(ts) > 0 {
 					caption = fmt.Sprintf("*%s* %s @%s!", c.PushName, act.verb, ts[0].User)
 				}
-				return c.SendImage(img, caption)
+				return sendAnimeMedia(c, raw, isGIF, caption)
 			},
 		})
 	}

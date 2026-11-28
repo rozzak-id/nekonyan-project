@@ -190,6 +190,26 @@ func ToOpusPTT(data []byte) ([]byte, error) {
 	return os.ReadFile(outPath)
 }
 
+// GIFToMP4 converts an animated GIF to WhatsApp-compatible H.264 MP4 video.
+func GIFToMP4(data []byte) ([]byte, error) {
+	tmpDir, err := os.MkdirTemp("", "nekonyan-gif-*")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(tmpDir)
+
+	inPath := filepath.Join(tmpDir, "in.gif")
+	outPath := filepath.Join(tmpDir, "out.mp4")
+	if err := os.WriteFile(inPath, data, 0644); err != nil {
+		return nil, err
+	}
+	_, err = runFFmpeg("-y", "-i", inPath, "-movflags", "faststart", "-pix_fmt", "yuv420p", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-an", outPath)
+	if err != nil {
+		return nil, err
+	}
+	return os.ReadFile(outPath)
+}
+
 // InjectWebPExif appends WhatsApp sticker EXIF chunk (packname & author) to a WebP file.
 func InjectWebPExif(webp []byte, packname, author string) []byte {
 	if len(webp) < 12 || string(webp[0:4]) != "RIFF" || string(webp[8:12]) != "WEBP" {
